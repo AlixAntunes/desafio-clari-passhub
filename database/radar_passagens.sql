@@ -1,14 +1,17 @@
 CREATE TABLE rotas (
+    cod_rota VARCHAR(7) PRIMARY KEY,
     origem  VARCHAR(3) NOT NULL,
     destino VARCHAR(3) NOT NULL,
-    PRIMARY KEY (origem, destino)
+    rota_id  TEXT GENERATED ALWAYS AS (origem || '-' || destino) STORED,
+    PRIMARY KEY (rota_id),
+    UNIQUE (origem, destino)
 );
 
 CREATE TABLE voos (
     numero_voo  VARCHAR(6) NOT NULL PRIMARY KEY,
     origem  VARCHAR(3) NOT NULL,
     destino VARCHAR(3) NOT NULL,
-    FOREIGN KEY (origem, destino) REFERENCES rotas (origem, destino)
+    FOREIGN KEY (cod_rota) REFERENCES rotas (cod_rota)
 );
 
 CREATE TABLE precos (
