@@ -1,23 +1,22 @@
 CREATE TABLE rotas (
-    cod_rota VARCHAR(7) PRIMARY KEY,
     origem  VARCHAR(3) NOT NULL,
     destino VARCHAR(3) NOT NULL,
-    rota_id  TEXT GENERATED ALWAYS AS (origem || '-' || destino) STORED,
-    PRIMARY KEY (rota_id),
-    UNIQUE (origem, destino)
+    pk_cod_rota VARCHAR(7) GENERATED ALWAYS AS (CONCAT(origem, '-', destino)) STORED,
+    PRIMARY KEY (origem, destino),
+    UNIQUE (pk_cod_rota)
 );
 
 CREATE TABLE voos (
-    numero_voo  VARCHAR(6) NOT NULL PRIMARY KEY,
-    origem  VARCHAR(3) NOT NULL,
-    destino VARCHAR(3) NOT NULL,
-    FOREIGN KEY (cod_rota) REFERENCES rotas (cod_rota)
+    pk_numero_voo  VARCHAR(6) NOT NULL PRIMARY KEY,
+    fk_cod_rota VARCHAR(7),
+    companhia VARCHAR(12) NOT NULL,
+    FOREIGN KEY (fk_cod_rota) REFERENCES rotas(pk_cod_rota)
 );
 
 CREATE TABLE precos (
-    numero_voo VARCHAR(6) NOT NULL,
-    data DATETIME NOT NULL,
+    fk_numero_voo VARCHAR(6) NOT NULL,
+    data_voo DATETIME NOT NULL,
     preco INT NOT NULL,
-    FOREIGN KEY (numero_voo) REFERENCES voos(numero_voo),
-    PRIMARY KEY (numero_voo, data)
+    FOREIGN KEY (fk_numero_voo) REFERENCES voos(pk_numero_voo),
+    PRIMARY KEY (fk_numero_voo, data_voo)
 );
