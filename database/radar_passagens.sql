@@ -1,3 +1,5 @@
+PRAGMA foreign_keys = ON;
+
 CREATE TABLE rotas (
     origem  VARCHAR(3) NOT NULL,
     destino VARCHAR(3) NOT NULL,
@@ -15,7 +17,7 @@ CREATE TABLE voos (
 
 CREATE TABLE precos (
     fk_numero_voo VARCHAR(6) NOT NULL,
-    data_voo DATETIME NOT NULL,
+    data_voo DATE NOT NULL,
     preco INT NOT NULL,
     FOREIGN KEY (fk_numero_voo) REFERENCES voos(pk_numero_voo),
     PRIMARY KEY (fk_numero_voo, data_voo)
