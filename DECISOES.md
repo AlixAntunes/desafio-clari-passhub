@@ -111,7 +111,17 @@ A chave primária de `rotas` é composta (`origem`, `destino`). Para que `voos` 
 ### Qual seria a funcionalidade extra mais útil?
 
 Colocar o preço da passagem em conjunto com o preço da bagagem, visto que é algo que influencia muito o valor total hoje em dia. Muitas companhias oferecem valores de passagem excelentes e apenas uma mochila como bagagem, sendo que a bagagem extra eleva consideravelmente o custo total da viagem.
-Entretando, considerando o prazo para o fim do desafio, a funcionalidade adicionada foi a adição de um filtro por orçamento, foi outra demanda explicitada na elicitação de requisitos.
+Entretanto, considerando o prazo para o fim do desafio, a funcionalidade adicionada foi um filtro por orçamento, outra demanda explicitada na elicitação de requisitos.
+
+### Funcionalidade implementada: filtro por orçamento
+
+Na tela, o usuário informa o orçamento máximo em um campo número. A lista de preços passa a mostrar apenas os voos da rota escolhida com valor igual ou menor ao orçamento, e é atualizada a cada alteração do campo ou da rota. Com o campo vazio, nenhum preço é filtrado. A classificação "bom preço" ou "caro" continua sendo feita pela comparação com a média da rota, independentemente do orçamento.
+
+Escolhi essa funcionalidade por três motivos:
+
+- **Veio dos usuários:** na elicitação de requisitos, tanto nas entrevistas quanto no Reddit, apareceu a ideia de que um bom preço é aquele que cabe no orçamento pessoal.
+- **É simples:** usa apenas o preço, que já está nos dados, sem exigir novas tabelas, colunas ou fontes de dados, ao contrário da bagagem.
+- **Preserva a regra de negócio:** o filtro apenas restringe o que é exibido, sem alterar o critério de "abaixo da média".
 
 ### Outras funcionalidades
 
