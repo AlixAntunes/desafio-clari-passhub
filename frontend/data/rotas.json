@@ -1,0 +1,8 @@
+[
+  { "cod": "GRU-GIG", "nome": "São Paulo → Rio" },
+  { "cod": "CNF-SSA", "nome": "Belo Horizonte → Salvador" },
+  { "cod": "POA-REC", "nome": "Porto Alegre → Recife" },
+  { "cod": "BSB-FOR", "nome": "Brasília → Fortaleza" },
+  { "cod": "GRU-CWB", "nome": "São Paulo → Curitiba" },
+  { "cod": "SSA-GIG", "nome": "Salvador → Rio" }
+]
