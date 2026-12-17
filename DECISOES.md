@@ -111,6 +111,7 @@ A chave primária de `rotas` é composta (`origem`, `destino`). Para que `voos` 
 ### Qual seria a funcionalidade extra mais útil?
 
 Colocar o preço da passagem em conjunto com o preço da bagagem, visto que é algo que influencia muito o valor total hoje em dia. Muitas companhias oferecem valores de passagem excelentes e apenas uma mochila como bagagem, sendo que a bagagem extra eleva consideravelmente o custo total da viagem.
+Entretando, considerando o prazo para o fim do desafio, a funcionalidade adicionada foi a adição de um filtro por orçamento, foi outra demanda explicitada na elicitação de requisitos.
 
 ### Outras funcionalidades
 
