@@ -16,7 +16,8 @@ SELECT MIN(preco) AS menor_preco,
         LIMIT 1) AS voo_mais_barato_hoje,
        MIN(CASE WHEN data_voo = :data_voo THEN preco END) AS preco_hoje,
 CASE
-  WHEN MIN(CASE WHEN data_voo = :data_voo THEN preco END) < AVG(preco) THEN 'caindo'
+  -- devolve o menor (MIN()) preco (preco) para a data selecionada (:data_voo) e diz se esta caindo//subindo//estavel//nao existe
+  WHEN MIN(CASE WHEN data_voo = :data_voo THEN preco END) < AVG(preco) THEN 'caindo' 
   WHEN MIN(CASE WHEN data_voo = :data_voo THEN preco END) > AVG(preco) THEN 'subindo'
   WHEN MIN(CASE WHEN data_voo = :data_voo THEN preco END) = AVG(preco) THEN 'estavel'
   ELSE 'sem voo hoje'
